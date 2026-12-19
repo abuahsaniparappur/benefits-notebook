@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر الفوائد</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f3ed;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+h1 { color: #246b50; }
+textarea, input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #246b50;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.note {
+  background: white;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📚 دفتر الفوائد</h1>
+  <p>دفتر شخصي لجمع الفوائد العلمية والإسلامية</p>
+
+  <input id="title" placeholder="عنوان الفائدة">
+  <textarea id="content" rows="5"
+    placeholder="اكتب فائدتك هنا..."></textarea>
+  <button onclick="saveNote()">حفظ الفائدة</button>
+
+  <h2>الفوائد المحفوظة</h2>
+  <div id="notes"></div>
+</div>
+
+<script>
+function saveNote() {
+  const title = document.getElementById("title").value.trim();
+  const content = document.getElementById("content").value.trim();
+
+  if (!title || !content) {
+    alert("يرجى كتابة العنوان والفائدة");
+    return;
+  }
+
+  const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+  notes.push({title, content});
+  localStorage.setItem("notes", JSON.stringify(notes));
+
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+  showNotes();
+}
+
+function showNotes() {
+  const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+  document.getElementById("notes").innerHTML = "";
+
+  notes.forEach(note => {
+    const div = document.createElement("div");
+    div.className = "note";
+
+    const heading = document.createElement("h3");
+    heading.textContent = note.title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = note.content;
+
+    div.append(heading, paragraph);
+    document.getElementById("notes").appendChild(div);
+  });
+}
+
+showNotes();
+</script>
+</body>
+</html>
