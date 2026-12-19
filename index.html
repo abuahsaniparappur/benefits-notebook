@@ -1,101 +1,140 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دفتر الفوائد</title>
+<meta charset="utf-8">
+<title>كُنَّاشة الفوائد</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f5b47">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f3ed;
-  color: #333;
-  margin: 0;
-  padding: 20px;
-}
-.container {
-  max-width: 650px;
-  margin: auto;
-}
-h1 { color: #246b50; }
-textarea, input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  background: #246b50;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.note {
-  background: white;
-  padding: 15px;
-  margin-top: 12px;
-  border-radius: 8px;
-  white-space: pre-wrap;
-}
+:root{--bg:#f7f1e3;--card:#fffdf7;--ink:#2a2418;--mut:#7b6d54;--g:#0f5b47;--g2:#1b8068;--gold:#b8923a;--line:#e4d8bd;--soft:#efe6cf}
+@media (prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2420;--ink:#efe8d6;--mut:#a99f86;--g:#0f5b47;--g2:#4fc3a6;--gold:#d4ae5a;--line:#2f3b35;--soft:#25322c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:19px;line-height:1.9}
+header{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.2'/%3E%3C/svg%3E");color:#fff;text-align:center;padding:22px 14px 16px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:34px;line-height:1.4}
+header p{margin:0;color:#e9dcb4;font-size:16px}
+.w{max-width:700px;margin:0 auto;padding:14px 14px 100px}
+input,select,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+textarea{min-height:130px;resize:vertical}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;font:inherit;font-size:16px;padding:2px 14px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip small{opacity:.7;margin-inline-start:4px}
+h2{color:var(--g2);font-size:22px;margin:16px 0 6px;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between}
+h2 small{color:var(--mut);font-size:15px}
+.f{background:var(--card);border:1px solid var(--line);border-right:5px solid var(--g2);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.f h3{margin:0;font-size:20px;color:var(--g2)}
+.f p{margin:4px 0;white-space:pre-wrap}
+.src{color:var(--mut);font-size:15px}
+.act{display:flex;gap:8px;margin-top:6px}
+button{font:inherit;cursor:pointer}
+.b{font-size:15px;padding:0 14px;border-radius:8px;border:1px solid var(--g2);background:transparent;color:var(--g2)}
+.b.d{border-color:#b3402f;color:#b3402f}
+.b.d.y{background:#b3402f;color:#fff}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+#fab{position:fixed;bottom:20px;left:20px;width:62px;height:62px;border-radius:50%;border:2px solid var(--gold);background:var(--g);color:#fff;font-size:34px;line-height:1;box-shadow:0 4px 14px #0005}
+#m{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#m.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:700px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;border-top:4px solid var(--gold)}
+.sheet h2{margin-top:0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.p{background:var(--g);color:#fff;border:0;border-radius:10px;padding:6px;font-size:19px}
+.s{background:var(--soft);color:var(--ink);border:0;border-radius:10px;padding:6px;font-size:19px}
+.tools{text-align:center;color:var(--mut);font-size:15px;margin-top:24px}
+.tools button{background:none;border:0;color:var(--g2);text-decoration:underline;font-size:15px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>📚 دفتر الفوائد</h1>
-  <p>دفتر شخصي لجمع الفوائد العلمية والإسلامية</p>
-
-  <input id="title" placeholder="عنوان الفائدة">
-  <textarea id="content" rows="5"
-    placeholder="اكتب فائدتك هنا..."></textarea>
-  <button onclick="saveNote()">حفظ الفائدة</button>
-
-  <h2>الفوائد المحفوظة</h2>
-  <div id="notes"></div>
+<header><h1>كُنَّاشة الفوائد</h1><p>«قَيِّدوا العلمَ بالكتابِ»</p></header>
+<div class="w">
+<input id="q" type="search" placeholder="ابحث في الفوائد…">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div class="tools"><button id="exp">نسخة احتياطية</button> · <button id="imp">استعادة</button>
+<textarea id="bk" style="display:none;margin-top:8px;direction:ltr;min-height:90px" placeholder="الصق النسخة الاحتياطية هنا ثم اضغط استعادة مرة أخرى"></textarea></div>
 </div>
+<button id="fab" aria-label="إضافة فائدة">+</button>
+
+<div id="m"><div class="sheet">
+<h2 id="mt">فائدة جديدة</h2>
+<input id="ti" placeholder="العنوان (اختياري)">
+<textarea id="tx" placeholder="نص الفائدة…"></textarea>
+<input id="sr" placeholder="المصدر (كتاب / شيخ / صفحة)">
+<select id="ct"></select>
+<div class="row"><button class="p" id="sv">حفظ</button><button class="s" id="cn">إلغاء</button></div>
+</div></div>
 
 <script>
-function saveNote() {
-  const title = document.getElementById("title").value.trim();
-  const content = document.getElementById("content").value.trim();
+var CATS=["التفسير","الحديث","الفقه","النحو","الصرف","البلاغة","اللغة العربية","فوائد عامة"];
+var K="kunnasha-v2",items=[],cur="",editId=null;
+try{items=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+function $(i){return document.getElementById(i)}
+function save(){try{localStorage.setItem(K,JSON.stringify(items))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+CATS.forEach(function(c){var o=el("option",0,c);o.value=c;$("ct").appendChild(o)});
 
-  if (!title || !content) {
-    alert("يرجى كتابة العنوان والفائدة");
-    return;
-  }
-
-  const notes = JSON.parse(localStorage.getItem("notes") || "[]");
-  notes.push({title, content});
-  localStorage.setItem("notes", JSON.stringify(notes));
-
-  document.getElementById("title").value = "";
-  document.getElementById("content").value = "";
-  showNotes();
-}
-
-function showNotes() {
-  const notes = JSON.parse(localStorage.getItem("notes") || "[]");
-  document.getElementById("notes").innerHTML = "";
-
-  notes.forEach(note => {
-    const div = document.createElement("div");
-    div.className = "note";
-
-    const heading = document.createElement("h3");
-    heading.textContent = note.title;
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = note.content;
-
-    div.append(heading, paragraph);
-    document.getElementById("notes").appendChild(div);
+function chips(){
+  var b=$("chips");b.innerHTML="";
+  [""].concat(CATS).forEach(function(c){
+    var n=c?items.filter(function(x){return x.c===c}).length:items.length;
+    var h=el("button","chip"+(cur===c?" on":""),c||"الكل");
+    h.appendChild(el("small",0,n));
+    h.onclick=function(){cur=c;render()};b.appendChild(h);
   });
 }
-
-showNotes();
+function card(x){
+  var d=el("div","f");
+  if(x.t)d.appendChild(el("h3",0,x.t));
+  d.appendChild(el("p",0,x.x));
+  if(x.s)d.appendChild(el("div","src","المصدر: "+x.s));
+  var a=el("div","act"),e=el("button","b","تعديل"),r=el("button","b d","حذف");
+  e.onclick=function(){openM(x)};
+  r.onclick=function(){
+    if(r.dataset.y){items=items.filter(function(i){return i.id!==x.id});save();render()}
+    else{r.dataset.y=1;r.className="b d y";r.textContent="تأكيد الحذف؟";setTimeout(function(){r.dataset.y="";r.className="b d";r.textContent="حذف"},3500)}
+  };
+  a.appendChild(e);a.appendChild(r);d.appendChild(a);return d;
+}
+function render(){
+  chips();var L=$("list");L.innerHTML="";
+  var q=$("q").value.trim();
+  var r=items.filter(function(x){return(!cur||x.c===cur)&&(!q||(x.t+" "+x.x+" "+x.s).indexOf(q)>-1)});
+  if(!r.length){L.appendChild(el("div","empty",items.length?"لا نتائج مطابقة.":"لا فوائد بعد. اضغط + لتقييد أولى فوائدك."));return}
+  (cur?[cur]:CATS).forEach(function(c){
+    var g=r.filter(function(x){return x.c===c}).reverse();
+    if(!g.length)return;
+    if(!cur){var h=el("h2",0,c);h.appendChild(el("small",0,g.length));L.appendChild(h)}
+    g.forEach(function(x){L.appendChild(card(x))});
+  });
+}
+function openM(x){
+  editId=x?x.id:null;
+  $("mt").textContent=x?"تعديل الفائدة":"فائدة جديدة";
+  $("ti").value=x?x.t:"";$("tx").value=x?x.x:"";$("sr").value=x?x.s:"";
+  $("ct").value=x?x.c:(cur||CATS[7]);
+  $("m").className="on";setTimeout(function(){$("tx").focus()},100);
+}
+function closeM(){$("m").className=""}
+$("fab").onclick=function(){openM()};
+$("cn").onclick=closeM;
+$("m").onclick=function(e){if(e.target===$("m"))closeM()};
+$("sv").onclick=function(){
+  var x=$("tx").value.trim();if(!x){$("tx").focus();return}
+  var o={t:$("ti").value.trim(),x:x,s:$("sr").value.trim(),c:$("ct").value};
+  if(editId){items.forEach(function(i){if(i.id===editId){i.t=o.t;i.x=o.x;i.s=o.s;i.c=o.c}})}
+  else{o.id=Date.now();items.push(o)}
+  save();closeM();render();
+};
+$("q").oninput=render;
+$("exp").onclick=function(){var b=$("bk");b.style.display="block";b.value=JSON.stringify(items);b.focus();b.select()};
+$("imp").onclick=function(){
+  var b=$("bk");b.style.display="block";
+  if(!b.value.trim())return;
+  try{var a=JSON.parse(b.value);if(Array.isArray(a)){items=a;save();render();b.value="";b.style.display="none"}}catch(e){b.value=""; b.placeholder="النص غير صالح. الصق النسخة الاحتياطية الصحيحة."}
+};
+render();
 </script>
 </body>
 </html>
